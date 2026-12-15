@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /$
+Allow: /players$
+Disallow: /
+
+Sitemap: https://eurekamc.com/sitemap.xml
