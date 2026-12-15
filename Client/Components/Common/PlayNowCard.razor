@@ -1,7 +1,4 @@
 @inject IJSRuntime JsRuntime
-@using Client.Models
-@using Microsoft.Extensions.Options
-@inject IOptions<ServerSettings> ServerSettings
 
 <MudPaper Class="pa-4 text-center" Style="cursor: pointer; height: 100%;"
           @onclick="CopyIpAddressToClipboard">
@@ -19,14 +16,16 @@
             }
             Online Recently
         </MudText>
-        <MudText Align="Align.Center" Typo="Typo.body2">Version @ServerSettings.Value.Version</MudText>
+        <MudText Align="Align.Center" Typo="Typo.body2">Version @ServerSettings.Version</MudText>
     </div>
 </MudPaper>
 
 @code {
+    [CascadingParameter] private ServerSettings ServerSettings { get; set; } = default!;
+
     [Parameter] public int OnlineNow { get; set; }
 
-    private string IpAddress => ServerSettings.Value.Address;
+    private string IpAddress => ServerSettings.Address;
     private bool _copied;
 
 
