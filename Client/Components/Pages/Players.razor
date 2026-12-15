@@ -8,19 +8,19 @@
 <PageTitle>EurekaMC - Players</PageTitle>
 
 <HeadContent>
-    <meta name="description">EurekaMC | Multiplayer Survival Minecraft - Join our global community today at @(IpAddress)!</meta>
+    <meta name="description" content="EurekaMC | Multiplayer Survival Minecraft - Join our global community today at @(ServerSettings.Address)!" />
     <link rel="canonical" href="https://eurekamc.com/players"/>
     <meta name="robots" content="index, follow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta property="og:title" content="EurekaMC | Multiplayer Survival Minecraft" />
-    <meta property="og:description" content="Join our global community today at @(IpAddress)!" />
+    <meta property="og:description" content="Join our global community today at @(ServerSettings.Address)!" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://eurekamc.com" />
     <meta property="og:image" content="https://eurekamc.com/images/carousel/img_aluciel_house_2.webp" />
     <meta property="og:site_name" content="EurekaMC" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="EurekaMC | Multiplayer Survival Minecraft" />
-    <meta name="twitter:description" content="Join our global community today at @(IpAddress)!" />
+    <meta name="twitter:description" content="Join our global community today at @(ServerSettings.Address)!" />
     <meta name="twitter:image" content="https://eurekamc.com/images/carousel/img_aluciel_house_2.webp" />
     <script type="application/ld+json">
     {
@@ -96,6 +96,7 @@
 </MudPaper>
 
 @code{
+    [CascadingParameter] private ServerSettings ServerSettings { get; set; } = default!;
 
     private List<Player> _onlinePlayers = [];
 

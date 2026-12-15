@@ -5,6 +5,7 @@ using Client.Services.Data_Service;
 using EurekaDb.Context;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using MudBlazor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,7 @@ builder.Services.AddRazorComponents()
 
 builder.Services.AddMudServices();
 builder.Services.Configure<ServerSettings>(builder.Configuration.GetSection("Server"));
+builder.Services.AddCascadingValue(sp => sp.GetRequiredService<IOptions<ServerSettings>>().Value);
 builder.Services.AddSingleton<IReadOnlyList<MapInfo>>(
     builder.Configuration.GetSection("Maps").Get<List<MapInfo>>() ?? []);
 builder.Services.AddScoped<IDataService, DataService>();
