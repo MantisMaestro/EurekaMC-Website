@@ -4,29 +4,7 @@
 <PageTitle>EurekaMC - Oops!</PageTitle>
 
 <HeadContent>
-    <meta name="description" content="EurekaMC | Multiplayer Survival Minecraft - Join our community today at @(ServerSettings.Address)!" />
-    <link rel="canonical" href="https://eurekamc.com"/>
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta property="og:title" content="EurekaMC | Multiplayer Survival Minecraft" />
-    <meta property="og:description" content="Join our community today at @(ServerSettings.Address)!" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://eurekamc.com" />
-    <meta property="og:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg" />
-    <meta property="og:site_name" content="EurekaMC" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="EurekaMC | Multiplayer Survival Minecraft" />
-    <meta name="twitter:description" content="Join our community today at @(ServerSettings.Address)!" />
-    <meta name="twitter:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg" />
-    <script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-      "@@type": "VideoGame",
-      "name": "EurekaMC",
-      "url": "https://eurekamc.com",
-      "genre": ["Survival", "Multiplayer", "Minecraft"]
-    }
-    </script>
 </HeadContent>
 
 <h1 class="text-danger">Error.</h1>
@@ -54,7 +32,6 @@
 
 @code{
     [CascadingParameter] private HttpContext? HttpContext { get; set; }
-    [CascadingParameter] private ServerSettings ServerSettings { get; set; } = default!;
 
     private string? RequestId { get; set; }
     private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
