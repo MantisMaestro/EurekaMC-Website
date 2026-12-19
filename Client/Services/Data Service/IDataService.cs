@@ -17,6 +17,8 @@ public interface IDataService
 
     Task<List<PlayerPlaytime>> GetMapTopPlayers(int limit, DateOnly currentMapStartDate);
 
+    Task<IReadOnlyList<DailyActivePlayers>> GetDailyActivePlayers(DateOnly startDate);
+
     Task<PlayerQuery?> GetPlayerSessions(string playerName);
 
     Task UpdateLedger(MCStatus.Player[] playerData, int elapsedSeconds);
