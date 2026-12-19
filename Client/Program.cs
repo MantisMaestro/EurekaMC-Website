@@ -14,6 +14,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services.AddMudServices();
+builder.Services.AddMemoryCache();
 builder.Services.Configure<ServerSettings>(builder.Configuration.GetSection("Server"));
 builder.Services.AddCascadingValue(sp => sp.GetRequiredService<IOptions<ServerSettings>>().Value);
 builder.Services.AddSingleton<IReadOnlyList<MapInfo>>(
