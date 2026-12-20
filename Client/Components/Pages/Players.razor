@@ -1,5 +1,6 @@
 ﻿@page "/players"
-@using Client.Models
+
+@using Microsoft.AspNetCore.Mvc
 @using MudBlazor.Charts
 @rendermode InteractiveServer
 
@@ -9,27 +10,32 @@
 <PageTitle>EurekaMC - Players</PageTitle>
 
 <HeadContent>
-    <meta name="description" content="EurekaMC | Multiplayer Survival Minecraft - Join our community today at @(ServerSettings.Address)!" />
+    <meta name="description"
+          content="EurekaMC | Multiplayer Survival Minecraft - Join our community today at @(ServerSettings.Address)!"/>
     <link rel="canonical" href="https://eurekamc.com/players"/>
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="EurekaMC | Multiplayer Survival Minecraft" />
-    <meta property="og:description" content="Join our community today at @(ServerSettings.Address)!" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://eurekamc.com/players" />
-    <meta property="og:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg" />
-    <meta property="og:site_name" content="EurekaMC" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="EurekaMC | Multiplayer Survival Minecraft" />
-    <meta name="twitter:description" content="Join our community today at @(ServerSettings.Address)!" />
-    <meta name="twitter:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg" />
+    <meta name="robots" content="index, follow"/>
+    <meta property="og:title" content="EurekaMC | Multiplayer Survival Minecraft"/>
+    <meta property="og:description" content="Join our community today at @(ServerSettings.Address)!"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://eurekamc.com/players"/>
+    <meta property="og:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg"/>
+    <meta property="og:site_name" content="EurekaMC"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="EurekaMC | Multiplayer Survival Minecraft"/>
+    <meta name="twitter:description" content="Join our community today at @(ServerSettings.Address)!"/>
+    <meta name="twitter:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg"/>
     <script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-      "@@type": "VideoGame",
-      "name": "EurekaMC",
-      "url": "https://eurekamc.com",
-      "genre": ["Survival", "Multiplayer", "Minecraft"]
-    }
+        {
+            "@@context": "https://schema.org",
+            "@@type": "VideoGame",
+            "name": "EurekaMC",
+            "url": "https://eurekamc.com",
+            "genre": [
+                "Survival",
+                "Multiplayer",
+                "Minecraft"
+            ]
+        }
     </script>
 </HeadContent>
 
@@ -77,7 +83,8 @@
                             <MudButton OnClick="ViewTodayTopPlayers">Day</MudButton>
                             <MudButton OnClick="ViewWeekTopPlayers">Week</MudButton>
                             <MudButton OnClick="ViewMonthTopPlayers">Month</MudButton>
-                            <MudButton OnClick="ViewMapTopPlayers" Disabled="@(_currentMapStartDate is null)">Map @_mapIteration</MudButton>
+                            <MudButton OnClick="ViewMapTopPlayers" Disabled="@(_currentMapStartDate is null)">
+                                Map @_mapIteration</MudButton>
                         </MudButtonGroup>
                     </MudItem>
 
@@ -95,18 +102,11 @@
     </MudGrid>
 </MudPaper>
 
-@if (_currentMapStartDate is not null)
+@if (_currentMapStartDate is not null && ShowDailyGraph)
 {
     <MudPaper Class="pa-6 my-4" Elevation="6">
         <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-1">
             Daily Active Players — Map @_mapIteration
-        </MudText>
-        <MudText Typo="Typo.body2" Align="Align.Center" Color="Color.Secondary" Class="mb-4">
-            Unique players seen online each day since @_currentMapStartDate.Value.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)
-            @if (_dailyActivePlayers.Count > 0)
-            {
-                <span> · Peak: @_peakDailyPlayers · Today: @_todayActivePlayers</span>
-            }
         </MudText>
 
         @if (_dailyActivePlayers.Count >= 2)
@@ -116,7 +116,7 @@
                       ChartSeries="@_dailyActivePlayersSeries"
                       ChartOptions="@_dailyChartOptions"
                       Width="100%"
-                      Height="350px" />
+                      Height="350px"/>
         }
         else
         {
@@ -130,6 +130,8 @@
 @code{
     [CascadingParameter] private ServerSettings ServerSettings { get; set; } = default!;
 
+    [FromQuery] public bool ShowDailyGraph { get; set; } = false;
+
     private List<Player> _onlinePlayers = [];
 
     private List<PlayerPlaytime> _topPlayers = [];
@@ -141,8 +143,6 @@
     private TimeSeriesChartOptions _dailyChartOptions = new();
 
     private int _peakDailyPlayers;
-
-    private int _todayActivePlayers;
 
     private string _selectedTime = "This Week";
 
@@ -178,12 +178,10 @@
         {
             _dailyActivePlayersSeries = [];
             _peakDailyPlayers = 0;
-            _todayActivePlayers = 0;
             return;
         }
 
         _peakDailyPlayers = _dailyActivePlayers.Max(d => d.ActivePlayerCount);
-        _todayActivePlayers = _dailyActivePlayers[^1].ActivePlayerCount;
 
         var series = new ChartSeries<double>
         {
@@ -258,7 +256,7 @@
     private async Task RefreshOnline()
     {
         _onlinePlayers = await DataService.GetOnlinePlayers();
-        _onlinePlayers = _onlinePlayers.OrderByDescending(x => x.Name).ToList();
+        _onlinePlayers = [.. _onlinePlayers.OrderByDescending(x => x.Name, StringComparer.Ordinal)];
     }
 
     private async Task ViewMapTopPlayers()
@@ -268,4 +266,5 @@
         _topPlayers = await DataService.GetMapTopPlayers(10, startDate);
         _selectedTime = "On This Map";
     }
+
 }
