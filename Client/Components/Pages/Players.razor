@@ -1,6 +1,5 @@
 ﻿@page "/players"
 
-@using Microsoft.AspNetCore.Mvc
 @using MudBlazor.Charts
 @rendermode InteractiveServer
 
@@ -130,7 +129,7 @@
 @code{
     [CascadingParameter] private ServerSettings ServerSettings { get; set; } = default!;
 
-    [FromQuery] public bool ShowDailyGraph { get; set; } = false;
+    [SupplyParameterFromQuery] public bool ShowDailyGraph { get; set; }
 
     private List<Player> _onlinePlayers = [];
 
