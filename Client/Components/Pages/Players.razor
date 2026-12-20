@@ -101,13 +101,6 @@
         <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-1">
             Daily Active Players — Map @_mapIteration
         </MudText>
-        <MudText Typo="Typo.body2" Align="Align.Center" Color="Color.Secondary" Class="mb-4">
-            Unique players seen online each day since @_currentMapStartDate.Value.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)
-            @if (_dailyActivePlayers.Count > 0)
-            {
-                <span> · Peak: @_peakDailyPlayers · Today: @_todayActivePlayers</span>
-            }
-        </MudText>
 
         @if (_dailyActivePlayers.Count >= 2)
         {
