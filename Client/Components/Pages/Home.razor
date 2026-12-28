@@ -9,27 +9,32 @@
 <PageTitle>EurekaMC</PageTitle>
 
 <HeadContent>
-    <meta name="description" content="EurekaMC | Multiplayer Survival Minecraft - Join our community today at @(ServerSettings.Address)!" />
+    <meta name="description"
+          content="EurekaMC | Multiplayer Survival Minecraft - Join our community today at @(ServerSettings.Address)!"/>
     <link rel="canonical" href="https://eurekamc.com"/>
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="EurekaMC | Multiplayer Survival Minecraft" />
-    <meta property="og:description" content="Join our community today at @(ServerSettings.Address)!" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://eurekamc.com" />
-    <meta property="og:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg" />
-    <meta property="og:site_name" content="EurekaMC" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="EurekaMC | Multiplayer Survival Minecraft" />
-    <meta name="twitter:description" content="Join our community today at @(ServerSettings.Address)!" />
-    <meta name="twitter:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg" />
+    <meta name="robots" content="index, follow"/>
+    <meta property="og:title" content="EurekaMC | Multiplayer Survival Minecraft"/>
+    <meta property="og:description" content="Join our community today at @(ServerSettings.Address)!"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://eurekamc.com"/>
+    <meta property="og:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg"/>
+    <meta property="og:site_name" content="EurekaMC"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="EurekaMC | Multiplayer Survival Minecraft"/>
+    <meta name="twitter:description" content="Join our community today at @(ServerSettings.Address)!"/>
+    <meta name="twitter:image" content="https://eurekamc.com/images/img_aluciel_house_2.jpg"/>
     <script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-      "@@type": "VideoGame",
-      "name": "EurekaMC",
-      "url": "https://eurekamc.com",
-      "genre": ["Survival", "Multiplayer", "Minecraft"]
-    }
+        {
+            "@@context": "https://schema.org",
+            "@@type": "VideoGame",
+            "name": "EurekaMC",
+            "url": "https://eurekamc.com",
+            "genre": [
+                "Survival",
+                "Multiplayer",
+                "Minecraft"
+            ]
+        }
     </script>
 </HeadContent>
 
@@ -100,6 +105,15 @@
             @* ReSharper disable once Html.PathError *@
             <iframe class="map-iframe" src="/map/?world=minecraft_overworld" width="100%" height="500px"></iframe>
         }
+        else if (_mapTemporarilyUnavailable)
+        {
+            <MudPaper Class="pa-8 d-flex flex-column align-center justify-center text-center"
+                      Style="min-height: 220px;">
+                <MudText Typo="Typo.h5">
+                    <span>The live map will be back once the plugin is updated to the latest version :)</span>
+                </MudText>
+            </MudPaper>
+        }
         else
         {
             <MudPaper Class="pa-8 d-flex flex-column align-center justify-center text-center"
@@ -124,6 +138,7 @@
     [CascadingParameter] private ServerSettings ServerSettings { get; set; } = default!;
 
     private const Transition Transition = MudBlazor.Transition.Fade;
+
     private static readonly HashSet<string> CarouselImageExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
         ".jpg", ".jpeg", ".png", ".gif", ".webp"
@@ -132,6 +147,7 @@
     private List<string> _carouselImages = [];
     private int _recentPlayerCount;
     private MapInfo? _activeMap;
+    private bool _mapTemporarilyUnavailable = true;
     private MapInfo? _upcomingMap;
     private string _launchDateText = string.Empty;
 
