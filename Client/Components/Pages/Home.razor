@@ -4,6 +4,7 @@
 @inject IReadOnlyList<MapInfo> Maps
 @inject IJSRuntime Js
 @inject IWebHostEnvironment Environment
+@inject ILogger<Home> Logger
 
 
 <PageTitle>EurekaMC</PageTitle>
@@ -182,14 +183,27 @@
     {
         if (firstRender)
         {
-            _jsModule = await Js.InvokeAsync<IJSObjectReference>("import", "/Components/Pages/Home.razor.js");
-            await _jsModule.InvokeVoidAsync("initCarouselAutoHeight", _carouselContainerRef, 500);
-            if (_upcomingMap is not null)
+            try
             {
-                _launchDateText = await _jsModule.InvokeAsync<string>(
-                    "formatDateTimeLocal",
-                    _upcomingMap.StartDateUtc.ToString("O", System.Globalization.CultureInfo.InvariantCulture));
-                StateHasChanged();
+                _jsModule = await Js.InvokeAsync<IJSObjectReference>("import", "/Components/Pages/Home.razor.js");
+                await _jsModule.InvokeVoidAsync("initCarouselAutoHeight", _carouselContainerRef, 500);
+                if (_upcomingMap is not null)
+                {
+                    _launchDateText = await _jsModule.InvokeAsync<string>(
+                        "formatDateTimeLocal",
+                        _upcomingMap.StartDateUtc.ToString("O", System.Globalization.CultureInfo.InvariantCulture));
+                    StateHasChanged();
+                }
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+            catch (TaskCanceledException)
+            {
+            }
+            catch (JSException ex)
+            {
+                Logger.LogWarning(ex, "JS interop failed during home page initialization.");
             }
         }
     }
