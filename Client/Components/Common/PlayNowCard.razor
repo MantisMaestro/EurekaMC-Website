@@ -1,4 +1,5 @@
 @inject IJSRuntime JsRuntime
+@inject ILogger<PlayNowCard> Logger
 
 <MudPaper Class="pa-4 text-center" Style="cursor: pointer; height: 100%;"
           @onclick="CopyIpAddressToClipboard">
@@ -31,12 +32,28 @@
 
     private async Task CopyIpAddressToClipboard()
     {
-        await JsRuntime.InvokeVoidAsync("navigator.clipboard.writeText", IpAddress);
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("navigator.clipboard.writeText", IpAddress);
+        }
+        catch (JSDisconnectedException)
+        {
+            return;
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        catch (JSException ex)
+        {
+            Logger.LogWarning(ex, "Failed to copy IP address to clipboard.");
+            return;
+        }
+
         _copied = true;
         StateHasChanged();
         await Task.Delay(2000);
         _copied = false;
-        StateHasChanged();
     }
 
 }
